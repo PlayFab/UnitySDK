@@ -396,8 +396,9 @@ namespace PlayFab.AdminModels
         /// </summary>
         public DateTime? Expires;
         /// <summary>
-        /// The IP address on which the ban was applied. May affect multiple players.
+        /// Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle to read title-level IP bans.
         /// </summary>
+        [Obsolete("Use 'GetIPBansForTitle' instead", true)]
         public string IPAddress;
         /// <summary>
         /// Unique PlayFab assigned ID of the user on whom the operation will be performed.
@@ -450,8 +451,9 @@ namespace PlayFab.AdminModels
         /// </summary>
         public uint? DurationInHours;
         /// <summary>
-        /// IP address to be banned. May affect multiple players.
+        /// Deprecated. IP address to associate with this player ban. Use CreateIPBan to create a title-level IP ban.
         /// </summary>
+        [Obsolete("Use 'CreateIPBan' instead", true)]
         public string IPAddress;
         /// <summary>
         /// Unique PlayFab assigned ID of the user on whom the operation will be performed.
@@ -468,8 +470,8 @@ namespace PlayFab.AdminModels
     }
 
     /// <summary>
-    /// The existence of each user will not be verified. When banning by IP, multiple players may be affected, so use this
-    /// feature with caution. Returns information about the new bans.
+    /// The existence of each user will not be verified. Creating player-bound IP bans is deprecated; use CreateIPBan to create
+    /// a title-level IP ban. Returns information about the new bans.
     /// </summary>
     [Serializable]
     public class BanUsersRequest : PlayFabRequestCommon
@@ -1159,8 +1161,7 @@ namespace PlayFab.AdminModels
     }
 
     /// <summary>
-    /// Task name is unique within a title. Using a task name that's already taken will cause a name conflict error. Too many
-    /// create-task requests within a short time will cause a create conflict error.
+    /// Insights scheduled scaling is no longer available.
     /// </summary>
     [Serializable]
     public class CreateInsightsScheduledScalingTaskRequest : PlayFabRequestCommon
@@ -2814,6 +2815,7 @@ namespace PlayFab.AdminModels
         IPAddressNotFound,
         PSNNextGenNotConfiguredForTitle,
         InvalidNintendoIssuer,
+        NamespaceHasAutomation,
         MatchmakingEntityInvalid,
         MatchmakingPlayerAttributesInvalid,
         MatchmakingQueueNotFound,
@@ -3134,6 +3136,8 @@ namespace PlayFab.AdminModels
         GameSaveAlreadyAutoRolledBack,
         GameSaveManifestNotEligibleForRestore,
         GameSaveManifestArchived,
+        GameSaveFileNotInManifest,
+        GameSaveMultipleWorkspacesCannotBeDisabled,
         StateShareForbidden,
         StateShareTitleNotInFlight,
         StateShareStateNotFound,
@@ -6992,8 +6996,10 @@ namespace PlayFab.AdminModels
         /// </summary>
         public DateTime? Expires;
         /// <summary>
-        /// The updated IP address for the ban. Null for no change.
+        /// Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan to update a title-level IP ban.
+        /// Null for no change.
         /// </summary>
+        [Obsolete("Use 'UpdateIPBan' instead", true)]
         public string IPAddress;
         /// <summary>
         /// Whether to make this ban permanent. Set to true to make this ban permanent. This will not modify Active state.
@@ -7010,8 +7016,9 @@ namespace PlayFab.AdminModels
     }
 
     /// <summary>
-    /// For each ban, only updates the values that are set. Leave any value to null for no change. If a ban could not be found,
-    /// the rest are still applied. Returns information about applied updates only.
+    /// For each ban, only updates the values that are set. Leave any value null for no change. An IP address can only be
+    /// changed on a legacy player ban that already has one; use UpdateIPBan for title-level IP bans. If a ban could not be
+    /// found, the rest are still applied. Returns information about applied updates only.
     /// </summary>
     [Serializable]
     public class UpdateBansRequest : PlayFabRequestCommon

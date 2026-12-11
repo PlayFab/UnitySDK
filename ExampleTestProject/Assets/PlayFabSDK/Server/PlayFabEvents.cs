@@ -199,6 +199,8 @@ namespace PlayFab.Events
         public event PlayFabResultEvent<ServerLoginResult> OnServerLoginWithCustomIDResultEvent;
         public event PlayFabRequestEvent<LoginWithIOSDeviceIDRequest> OnServerLoginWithIOSDeviceIDRequestEvent;
         public event PlayFabResultEvent<ServerLoginResult> OnServerLoginWithIOSDeviceIDResultEvent;
+        public event PlayFabRequestEvent<LoginWithNintendoServiceAccountRequest> OnServerLoginWithNintendoServiceAccountRequestEvent;
+        public event PlayFabResultEvent<ServerLoginResult> OnServerLoginWithNintendoServiceAccountResultEvent;
         public event PlayFabRequestEvent<LoginWithPSNRequest> OnServerLoginWithPSNRequestEvent;
         public event PlayFabResultEvent<ServerLoginResult> OnServerLoginWithPSNResultEvent;
         public event PlayFabRequestEvent<LoginWithServerCustomIdRequest> OnServerLoginWithServerCustomIdRequestEvent;

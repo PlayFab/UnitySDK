@@ -632,7 +632,7 @@ namespace PlayFab.ClientModels
     /// items) and adjusting virtual currency balances for funds used or added. Note that this is a pull operation, and should
     /// be polled regularly when a purchase is in progress. Please note that the processing time for inventory grants and
     /// purchases increases fractionally the more items are in the inventory, and the more items are in the grant/purchase
-    /// operation.
+    /// operation. The order must belong to the authenticated title.
     /// </summary>
     [Serializable]
     public class ConfirmPurchaseRequest : PlayFabRequestCommon
@@ -5160,7 +5160,8 @@ namespace PlayFab.ClientModels
     /// This is the second step in the purchasing process, initiating the purchase transaction with the payment provider (if
     /// applicable). For payment provider scenarios, the title should next present the user with the payment provider'sinterface
     /// for payment. Once the player has completed the payment with the provider, the title should call ConfirmPurchase
-    /// tofinalize the process and add the appropriate items to the player inventory.
+    /// tofinalize the process and add the appropriate items to the player inventory. The order must belong to the authenticated
+    /// title.
     /// </summary>
     [Serializable]
     public class PayForPurchaseRequest : PlayFabRequestCommon

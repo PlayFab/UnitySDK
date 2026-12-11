@@ -153,7 +153,7 @@ namespace PlayFab
         }
 
         /// <summary>
-        /// Create a matchmaking ticket as a client.
+        /// Create a player-style matchmaking ticket.
         /// </summary>
         public static void CreateMatchmakingTicket(CreateMatchmakingTicketRequest request, Action<CreateMatchmakingTicketResult> resultCallback, Action<PlayFabError> errorCallback, object customData = null, Dictionary<string, string> extraHeaders = null)
         {

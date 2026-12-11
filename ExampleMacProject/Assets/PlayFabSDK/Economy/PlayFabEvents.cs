@@ -55,6 +55,8 @@ namespace PlayFab.Events
         public event PlayFabResultEvent<GetItemsResponse> OnEconomyGetItemsResultEvent;
         public event PlayFabRequestEvent<GetTransactionHistoryRequest> OnEconomyGetTransactionHistoryRequestEvent;
         public event PlayFabResultEvent<GetTransactionHistoryResponse> OnEconomyGetTransactionHistoryResultEvent;
+        public event PlayFabRequestEvent<GetXsollaPaymentTokenRequest> OnEconomyGetXsollaPaymentTokenRequestEvent;
+        public event PlayFabResultEvent<GetXsollaPaymentTokenResponse> OnEconomyGetXsollaPaymentTokenResultEvent;
         public event PlayFabRequestEvent<PublishDraftItemRequest> OnEconomyPublishDraftItemRequestEvent;
         public event PlayFabResultEvent<PublishDraftItemResponse> OnEconomyPublishDraftItemResultEvent;
         public event PlayFabRequestEvent<PurchaseInventoryItemsRequest> OnEconomyPurchaseInventoryItemsRequestEvent;
@@ -73,6 +75,8 @@ namespace PlayFab.Events
         public event PlayFabResultEvent<RedeemPlayStationStoreInventoryItemsResponse> OnEconomyRedeemPlayStationStoreInventoryItemsResultEvent;
         public event PlayFabRequestEvent<RedeemSteamInventoryItemsRequest> OnEconomyRedeemSteamInventoryItemsRequestEvent;
         public event PlayFabResultEvent<RedeemSteamInventoryItemsResponse> OnEconomyRedeemSteamInventoryItemsResultEvent;
+        public event PlayFabRequestEvent<RedeemXsollaInventoryItemsRequest> OnEconomyRedeemXsollaInventoryItemsRequestEvent;
+        public event PlayFabResultEvent<RedeemXsollaInventoryItemsResponse> OnEconomyRedeemXsollaInventoryItemsResultEvent;
         public event PlayFabRequestEvent<ReportItemRequest> OnEconomyReportItemRequestEvent;
         public event PlayFabResultEvent<ReportItemResponse> OnEconomyReportItemResultEvent;
         public event PlayFabRequestEvent<ReportItemReviewRequest> OnEconomyReportItemReviewRequestEvent;

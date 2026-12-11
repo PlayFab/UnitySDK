@@ -106,7 +106,7 @@ namespace PlayFab
         }
 
         /// <summary>
-        /// Bans users by PlayFab ID with optional IP address for the provided game.
+        /// Bans users by PlayFab ID for the provided game.
         /// </summary>
         public static void BanUsers(BanUsersRequest request, Action<BanUsersResult> resultCallback, Action<PlayFabError> errorCallback, object customData = null, Dictionary<string, string> extraHeaders = null)
         {
@@ -159,7 +159,7 @@ namespace PlayFab
         }
 
         /// <summary>
-        /// Create a Insights Scheduled Scaling task, which can scale Insights Performance Units on a schedule
+        /// This API is retired and no longer creates Insights Scheduled Scaling tasks.
         /// </summary>
         public static void CreateInsightsScheduledScalingTask(CreateInsightsScheduledScalingTaskRequest request, Action<CreateTaskResult> resultCallback, Action<PlayFabError> errorCallback, object customData = null, Dictionary<string, string> extraHeaders = null)
         {

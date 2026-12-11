@@ -1281,13 +1281,17 @@ namespace PlayFab.MultiplayerModels
     }
 
     /// <summary>
-    /// The client specifies the creator's attributes and optionally a list of other users to match with.
+    /// A player creates their own ticket, or a title creates it on behalf of Creator.Entity, an existing title player account
+    /// belonging to that title. The creator participates immediately; invited players join separately before matching starts.
+    /// The caller's profile read permissions apply. Titles are trusted to enforce bans for represented players;
+    /// player-authenticated calls retain PlayFab ban checks.
     /// </summary>
     [Serializable]
     public class CreateMatchmakingTicketRequest : PlayFabRequestCommon
     {
         /// <summary>
-        /// The User who created this ticket.
+        /// The player creating this ticket. Must match a player caller, or be an existing title_player_account belonging to a title
+        /// caller.
         /// </summary>
         public MatchmakingPlayer Creator;
         /// <summary>
@@ -2960,7 +2964,9 @@ namespace PlayFab.MultiplayerModels
     /// Add the player to a matchmaking ticket and specify all of its matchmaking attributes. Players can join a ticket if and
     /// only if their EntityKeys are already listed in the ticket's Members list. The matchmaking service automatically starts
     /// matching the ticket against other matchmaking tickets once all players have joined the ticket. It is not possible to
-    /// join a ticket once it has started matching.
+    /// join a ticket once it has started matching. A title may join on behalf of Member.Entity, an existing title player
+    /// account belonging to that title. The caller's profile read permissions apply. Titles are trusted to enforce bans for
+    /// represented players; player-authenticated calls retain PlayFab ban checks.
     /// </summary>
     [Serializable]
     public class JoinMatchmakingTicketRequest : PlayFabRequestCommon
@@ -2970,7 +2976,8 @@ namespace PlayFab.MultiplayerModels
         /// </summary>
         public Dictionary<string,string> CustomTags;
         /// <summary>
-        /// The User who wants to join the ticket. Their Id must be listed in PlayFabIdsToMatchWith.
+        /// The player joining the ticket, whose entity must be listed in MembersToMatchWith. Must match a player caller, or be an
+        /// existing title_player_account belonging to a title caller.
         /// </summary>
         public MatchmakingPlayer Member;
         /// <summary>
